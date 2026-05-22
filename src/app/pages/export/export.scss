@@ -1,0 +1,85 @@
+.export-page {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  min-height: 100vh;
+
+  background: #1e1e1e;
+
+  color: #ddd;
+}
+
+.export-card {
+
+  width: 420px;
+
+  background: #252526;
+
+  border: 1px solid #333;
+
+  border-radius: 12px;
+
+  padding: 32px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+h1 {
+
+  margin: 0;
+}
+
+.variants {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+label {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.export-button {
+
+  border: none;
+
+  background: #3a3a3a;
+
+  color: #fff;
+
+  padding: 12px 18px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition: background 0.15s ease;
+
+  &:hover {
+
+    background: #4a4a4a;
+  }
+
+  &:disabled {
+
+    opacity: 0.6;
+
+    cursor: default;
+  }
+}

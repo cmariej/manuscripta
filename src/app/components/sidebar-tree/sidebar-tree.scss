@@ -1,0 +1,154 @@
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tree-node {
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease;
+
+  &:hover {
+    background: #333;
+  }
+
+  &.dragging {
+    opacity: 0.4;
+  }
+
+  &.drag-over {
+    background: #444;
+    outline: 1px solid #666;
+  }
+}
+
+.tree-content {
+
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 0;
+}
+
+.folder-icon,
+.file-icon {
+  width: 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.node-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-children {
+
+  margin-left: 20px;
+
+  padding-left: 12px;
+
+  border-left: 1px solid #333;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tree-root-drop {
+
+  display: block;
+
+  padding: 8px 12px;
+
+  margin-bottom: 8px;
+
+  border: 1px dashed #444;
+
+  border-radius: 6px;
+
+  color: #777;
+
+  font-size: 12px;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+
+    background: #2b2b2b;
+
+    border-color: #666;
+
+    color: #ccc;
+  }
+}
+
+:host > .tree-root-drop {
+  display: none;
+}
+
+.tree-children .tree-root-drop {
+  display: block;
+}
+
+.delete-button {
+
+  opacity: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #888;
+
+  cursor: pointer;
+
+  padding: 2px 6px;
+
+  border-radius: 4px;
+
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease,
+    color 0.15s ease;
+
+  flex-shrink: 0;
+
+  &:hover {
+
+    background: #552222;
+
+    color: #ff7777;
+  }
+}
+
+.tree-item:hover .delete-button {
+
+  opacity: 1;
+}

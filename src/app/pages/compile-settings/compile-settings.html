@@ -1,0 +1,211 @@
+<div class="compile-page">
+
+  <div class="compile-card">
+
+    <div class="top-bar">
+
+      <button
+        class="back-button"
+        (click)="goBack()">
+
+        ← Zurück
+
+      </button>
+
+      <div class="top-actions">
+
+        <button
+          class="secondary-button"
+          (click)="enableAll()">
+
+          Alle aktivieren
+
+        </button>
+
+        <button
+          class="secondary-button"
+          (click)="disableAll()">
+
+          Alle deaktivieren
+
+        </button>
+
+        <button
+          class="reset-button"
+          (click)="reset()">
+
+          Zurücksetzen
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="header">
+
+      <h1>
+
+        PDF Reihenfolge
+
+      </h1>
+
+      <div
+        class="save-state"
+        *ngIf="saving">
+
+        Speichert...
+
+      </div>
+
+    </div>
+
+    <div
+
+      class="compile-list"
+
+      cdkDropList
+
+      (cdkDropListDropped)="
+        drop($event)
+      ">
+
+      <div
+
+        class="compile-item"
+
+        *ngFor="
+          let item of items;
+          let i = index;
+          trackBy: trackByItem
+        "
+
+        cdkDrag>
+
+        <div
+          class="drag-handle"
+          cdkDragHandle>
+
+          ☰
+
+        </div>
+
+        <input
+          type="checkbox"
+          [checked]="item.enabled"
+          (change)="toggleItem(item)">
+
+        <div
+          class="item-content">
+
+          <div
+
+            class="title"
+
+            [style.paddingLeft.px]="
+              item.level * 24
+            ">
+
+            {{ item.title }}
+
+          </div>
+
+          <div class="path">
+
+            {{ item.path }}
+
+          </div>
+
+        </div>
+
+        <div class="actions">
+
+          <button
+
+            class="section-button"
+
+            [class.active]="
+              item.section === 'frontmatter'
+            "
+
+            (click)="
+              setFrontmatter(item)
+            ">
+
+            Front
+
+          </button>
+
+          <button
+
+            class="section-button"
+
+            [class.active]="
+              item.section === 'middlematter'
+            "
+
+            (click)="
+              setMiddlematter(item)
+            ">
+
+            Kapitel
+
+          </button>
+
+          <button
+
+            class="section-button"
+
+            [class.active]="
+              item.section === 'backmatter'
+            "
+
+            (click)="
+              setBackmatter(item)
+            ">
+
+            Back
+
+          </button>
+
+          <button
+            class="move-button"
+            (click)="outdent(item)">
+
+            ←
+
+          </button>
+
+          <button
+            class="move-button"
+            (click)="indent(item)">
+
+            →
+
+          </button>
+
+          <button
+            class="move-button"
+            (click)="moveUp(i)">
+
+            ↑
+
+          </button>
+
+          <button
+            class="move-button"
+            (click)="moveDown(i)">
+
+            ↓
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

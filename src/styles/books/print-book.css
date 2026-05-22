@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:wght@400;500&display=swap');
+
+@page {
+  size: 6in 9in;
+  margin-top: 20mm;
+  margin-bottom: 20mm;
+  margin-left: 25mm;
+  margin-right: 20mm;
+}
+
+@page :left {
+  margin-left: 25mm;
+  margin-right: 20mm;
+}
+
+@page :right {
+  margin-left: 20mm;
+  margin-right: 25mm;
+}
+
+body {
+  font-family: 'EB Garamond', serif;
+  font-size: 12pt;
+  line-height: 1.7;
+  color: #111;
+}
+
+.chapter {
+  break-before: right;
+}
+
+.page-break {
+  break-before: page;
+}
+
+.chapter-opening {
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.chapter-number,
+.chapter-title,
+.book-title {
+  font-family: 'Cinzel', serif;
+}
+
+.chapter-title {
+  font-size: 28pt;
+}
+
+p {
+  text-align: justify;
+  text-indent: 1.5rem;
+  widows: 2;
+  orphans: 2;
+}
+
+.toc ul {
+  list-style: none;
+  padding: 0;
+}
+
+.toc li {
+  margin-bottom: 0.5rem;
+}

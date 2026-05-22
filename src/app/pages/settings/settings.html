@@ -1,0 +1,526 @@
+<div class="settings-page">
+
+  <div class="settings-card">
+
+    <div class="top-bar">
+
+      <button
+        class="back-button"
+        (click)="goBack()">
+
+        ← Zurück
+
+      </button>
+
+      <button
+        class="save-button"
+        (click)="save()">
+
+        Speichern
+
+      </button>
+
+    </div>
+
+    <div class="header">
+
+      <h1>
+
+        Buch Einstellungen
+
+      </h1>
+
+      <div
+        class="saved-state"
+        *ngIf="saved">
+
+        Gespeichert
+
+      </div>
+
+    </div>
+
+    <div class="settings-grid">
+
+      <!-- Seitengröße -->
+
+      <div class="settings-section">
+
+        <h2>
+
+          Seitengröße
+
+        </h2>
+
+        <div class="setting-group">
+
+          <label>
+            Breite
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.page.width
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Höhe
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.page.height
+            ">
+        </div>
+
+      </div>
+
+      <!-- Print Seitenränder -->
+
+      <div class="settings-section">
+
+        <h2>
+
+          Seitenränder Print
+
+        </h2>
+
+        <div class="setting-group">
+
+          <label>
+            Innen
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.print.marginInner
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Außen
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.print.marginOuter
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Oben
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.print.marginTop
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Unten
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.print.marginBottom
+            ">
+        </div>
+
+      </div>
+
+      <!-- Ebook Seitenränder -->
+
+      <div class="settings-section">
+
+        <h2>
+
+          Seitenränder eBook
+
+        </h2>
+
+        <div class="setting-group">
+
+          <label>
+            Innen
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.ebook.marginInner
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Außen
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.ebook.marginOuter
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Oben
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.ebook.marginTop
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Unten
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.ebook.marginBottom
+            ">
+        </div>
+
+      </div>
+
+      <!-- Allgemeine Überschrift -->
+
+      <div class="settings-section">
+
+        <h2>
+
+          Allgemeine Überschrift
+
+        </h2>
+
+        <div class="setting-group">
+
+          <label>
+            Schriftart
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.h1Font
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Schriftgröße
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.h1Size
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Abstand oben
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.h1SpacingTop
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Abstand unten
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.h1SpacingBottom
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Ausrichtung
+          </label>
+
+          <select
+            [(ngModel)]="
+              settings.typography.h1Align
+            ">
+
+            <option value="left">
+              Linksbündig
+            </option>
+
+            <option value="center">
+              Zentriert
+            </option>
+
+            <option value="right">
+              Rechtsbündig
+            </option>
+
+            <option value="justify">
+              Blocksatz
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- Kapitelüberschrift -->
+
+      <div class="settings-section">
+
+        <h2>
+
+          Kapitelüberschrift
+
+        </h2>
+
+        <div class="setting-group">
+
+          <label>
+            Schriftart
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.chapterTitleFont
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Schriftgröße
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.chapterTitleSize
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Abstand oben
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.chapterTitleSpacingTop
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Abstand unten
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.chapterTitleSpacingBottom
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Ausrichtung
+          </label>
+
+          <select
+            [(ngModel)]="
+              settings.typography.chapterTitleAlign
+            ">
+
+            <option value="left">
+              Linksbündig
+            </option>
+
+            <option value="center">
+              Zentriert
+            </option>
+
+            <option value="right">
+              Rechtsbündig
+            </option>
+
+            <option value="justify">
+              Blocksatz
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- Absatz -->
+
+      <div class="settings-section">
+
+        <h2>
+
+          Absatz
+
+        </h2>
+
+        <div class="setting-group">
+
+          <label>
+            Schriftart
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.bodyFont
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Schriftgröße
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.bodySize
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Zeilenhöhe
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.bodyLineHeight
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Abstand oben
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.bodySpacingTop
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Abstand unten
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.bodySpacingBottom
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Einzug erste Zeile
+          </label>
+
+          <input
+            type="text"
+            [(ngModel)]="
+              settings.typography.paragraphIndent
+            ">
+        </div>
+
+        <div class="setting-group">
+
+          <label>
+            Ausrichtung
+          </label>
+
+          <select
+            [(ngModel)]="
+              settings.typography.bodyAlign
+            ">
+
+            <option value="left">
+              Linksbündig
+            </option>
+
+            <option value="center">
+              Zentriert
+            </option>
+
+            <option value="right">
+              Rechtsbündig
+            </option>
+
+            <option value="justify">
+              Blocksatz
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

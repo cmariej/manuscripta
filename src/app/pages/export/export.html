@@ -1,0 +1,69 @@
+<div class="export-page">
+
+  <div class="export-card">
+
+    <h1>
+
+      Buch exportieren
+
+    </h1>
+
+    <div class="variants">
+
+      <label>
+
+        <input
+          type="radio"
+
+          name="variant"
+
+          value="print"
+
+          [(ngModel)]="
+            variant
+          ">
+
+        Print PDF
+
+      </label>
+
+      <label>
+
+        <input
+          type="radio"
+
+          name="variant"
+
+          value="ebook"
+
+          [(ngModel)]="
+            variant
+          ">
+
+        eBook PDF
+
+      </label>
+
+    </div>
+
+    <button
+
+      class="export-button"
+
+      [disabled]="exporting"
+
+      (click)="
+        export()
+      ">
+
+      {{
+        exporting
+          ? 'Exportiere...'
+          : 'PDF exportieren'
+      }}
+
+    </button>
+
+  </div>
+
+</div>

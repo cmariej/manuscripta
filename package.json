@@ -1,0 +1,52 @@
+{
+  "name": "manuscripta",
+  "version": "0.0.0",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build:angular": "ng build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:angular && npm run build:electron",
+    "start:angular": "ng serve",
+    "start:electron": "npm run build:electron && electron .",
+    "start": "concurrently \"npm run start:angular\" \"wait-on http://localhost:4200 && npm run start:electron\""
+  },
+  "private": true,
+  "packageManager": "npm@11.12.1",
+  "dependencies": {
+    "@angular/cdk": "^21.2.12",
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "codemirror": "^6.0.2",
+    "diff": "^9.0.0",
+    "file-saver": "^2.0.5",
+    "jspdf": "^4.2.1",
+    "markdown-it": "^14.1.1",
+    "marked": "^18.0.4",
+    "monaco-editor": "^0.55.1",
+    "ngx-markdown": "^21.3.0",
+    "ngx-monaco-editor-v2": "^21.1.4",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "pagedjs": "^0.4.3"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.8",
+    "@angular/cli": "^21.2.8",
+    "@angular/compiler-cli": "^21.2.0",
+    "@types/file-saver": "^2.0.7",
+    "@types/markdown-it": "^14.1.2",
+    "@types/pdfkit": "^0.17.6",
+    "concurrently": "^9.2.1",
+    "electron": "^42.2.0",
+    "electron-builder": "^26.8.1",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8",
+    "wait-on": "^9.0.10"
+  }
+}

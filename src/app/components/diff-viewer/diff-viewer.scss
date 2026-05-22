@@ -1,0 +1,17 @@
+.diff-layout {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+}
+
+.diff-column {
+  flex: 1;
+  background: #252525;
+  border-radius: 8px;
+  padding: 16px;
+  overflow: auto;
+}
+
+pre {
+  white-space: pre-wrap;
+}

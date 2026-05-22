@@ -1,0 +1,114 @@
+<div class="home-page">
+
+  <header class="home-header">
+
+    <h1>Manuscripta</h1>
+
+  </header>
+
+  <div class="create-project">
+
+    <input
+      type="text"
+
+      placeholder="Projektname"
+
+      [(ngModel)]="
+        newProjectName
+      ">
+
+    <button
+
+      (click)="
+        createProject()
+      "
+
+      [disabled]="creating">
+
+      Neues Projekt
+
+    </button>
+
+  </div>
+
+  <div
+    class="loading"
+
+    *ngIf="
+      loading
+    ">
+
+    Lade Projekte...
+
+  </div>
+
+  <div
+    class="empty-state"
+
+    *ngIf="
+      !loading &&
+      projects.length === 0
+    ">
+
+    Keine Projekte gefunden
+
+  </div>
+
+  <div
+    class="project-grid"
+
+    *ngIf="
+      !loading &&
+      projects.length > 0
+    ">
+
+    <div
+      class="project-card"
+
+      *ngFor="
+        let project of projects;
+        trackBy: trackByProject
+      ">
+
+      <div class="project-info">
+
+        <h2>
+
+          {{ project.name }}
+
+        </h2>
+
+      </div>
+
+      <div class="project-actions">
+
+        <button
+
+          (click)="
+            openProject(project)
+          ">
+
+          Öffnen
+
+        </button>
+
+        <button
+          class="danger"
+
+          [disabled]="deleting"
+
+          (click)="
+            deleteProject(project)
+          ">
+
+          Löschen
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

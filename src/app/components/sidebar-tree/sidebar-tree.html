@@ -1,0 +1,160 @@
+<div
+  class="tree"
+
+  [class.root-drop]="isRoot"
+
+  (dragover)="
+    isRoot
+      ? onDragOver($event, null)
+      : null
+  "
+
+  (drop)="
+    isRoot
+      ? onDrop($event, null)
+      : null
+  ">
+
+  <div
+    class="tree-node"
+
+    *ngFor="
+      let node of nodes;
+      trackBy: trackByNode
+    ">
+
+    <div
+      class="tree-item"
+
+      [class.dragging]="
+        draggedNode === node
+      "
+
+      [class.drag-over]="
+        dragOverNode === node
+      "
+
+      [draggable]="true"
+
+      (dragstart)="
+        onDragStart($event, node)
+      "
+
+      (dragover)="
+        onDragOver($event, node)
+      "
+
+      (dragend)="
+        onDragEnd()
+      "
+
+      (drop)="
+        onDrop($event, node)
+      ">
+
+      <div
+        class="tree-content"
+
+        (click)="
+          selectNode(node)
+        ">
+
+        <span
+          class="folder-icon"
+
+          *ngIf="
+            node.type === 'folder'
+          ">
+
+          {{
+            node.expanded
+              ? '📂'
+              : '📁'
+          }}
+
+        </span>
+
+        <span
+          class="file-icon"
+
+          *ngIf="
+            node.type === 'file'
+          ">
+
+          📄
+
+        </span>
+
+        <span class="node-name">
+
+          {{ node.name }}
+
+        </span>
+
+      </div>
+
+      <button
+        class="delete-button"
+
+        draggable="false"
+
+        (mousedown)="
+          $event.stopPropagation()
+        "
+
+        (click)="
+          confirmDelete(
+            $event,
+            node
+          )
+        ">
+
+        ✕
+
+      </button>
+
+    </div>
+
+    <div
+      class="tree-children"
+
+      *ngIf="
+        node.type === 'folder' &&
+        node.expanded &&
+        node.children &&
+        node.children.length > 0
+      ">
+
+      <app-sidebar-tree
+
+        [nodes]="node.children"
+
+        [isRoot]="false"
+
+        (fileSelected)="
+          fileSelected.emit($event)
+        "
+
+        (folderSelected)="
+          folderSelected.emit($event)
+        "
+
+        (folderExpanded)="
+          folderExpanded.emit($event)
+        "
+
+        (nodeMoved)="
+          nodeMoved.emit($event)
+        "
+
+        (nodeDeleted)="
+          nodeDeleted.emit($event)
+        ">
+
+      </app-sidebar-tree>
+
+    </div>
+
+  </div>
+
+</div>

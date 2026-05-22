@@ -1,0 +1,28 @@
+<div class="snapshot-layout">
+
+  <div class="snapshot-sidebar">
+
+    <div
+      class="snapshot-item"
+      *ngFor="let snapshot of snapshots"
+      (click)="selectSnapshot(snapshot)">
+
+      {{ snapshot.createdAt }}
+
+    </div>
+
+  </div>
+
+  <div class="snapshot-preview">
+
+    <pre>
+{{ snapshotContent }}
+    </pre>
+
+    <button (click)="restoreSnapshot()">
+      Snapshot wiederherstellen
+    </button>
+
+  </div>
+
+</div>

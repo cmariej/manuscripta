@@ -1,0 +1,258 @@
+<div class="project-page">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-header">
+
+      <button
+        class="home-button"
+        (click)="goHome()">
+
+        ← Home
+
+      </button>
+
+      <div class="project-title">
+
+        {{ projectName }}
+
+      </div>
+
+    </div>
+
+    <div class="sidebar-tree-wrapper">
+
+      <app-sidebar-tree
+
+        [nodes]="treeNodes"
+
+        (folderSelected)="
+          onFolderSelected($any($event))
+        "
+
+        (fileSelected)="
+          openFile($any($event))
+        "
+
+        (folderToggle)="
+          loadFolder($any($event))
+        "
+
+        (deleteNode)="
+          deleteNode($any($event))
+        ">
+
+      </app-sidebar-tree>
+
+    </div>
+
+    <div class="sidebar-actions">
+
+      <div class="create-section">
+
+        <div class="section-title">
+
+          Neuer Ordner
+
+        </div>
+
+        <input
+          type="text"
+          placeholder="Ordnername"
+          [(ngModel)]="newFolderName">
+
+        <button
+          class="create-button"
+          (click)="createFolder()">
+
+          + Ordner erstellen
+
+        </button>
+
+      </div>
+
+      <div class="create-section">
+
+        <div class="section-title">
+
+          Neue Datei
+
+        </div>
+
+        <input
+          type="text"
+          placeholder="Dateiname"
+          [(ngModel)]="newFileName">
+
+        <button
+          class="create-button"
+          (click)="createFile()">
+
+          + Datei erstellen
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <main class="editor-area">
+
+    <div class="editor-toolbar">
+
+      <div class="left-actions">
+
+        <button
+          class="toolbar-button"
+          (click)="saveCurrentFile()">
+
+          💾 Speichern
+
+        </button>
+
+        <button
+          class="toolbar-button"
+          (click)="openSettings()">
+
+          ⚙ Einstellungen
+
+        </button>
+
+        <button
+          class="toolbar-button"
+          (click)="openCompileSettings()">
+
+          📚 PDF Reihenfolge
+
+        </button>
+
+      </div>
+
+      <div class="right-actions">
+
+        <button
+          class="export-button"
+          (click)="exportBook('print')">
+
+          🖨 Print PDF
+
+        </button>
+
+        <button
+          class="export-button"
+          (click)="exportBook('ebook')">
+
+          📱 eBook PDF
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      class="editor-loading"
+      *ngIf="loading">
+
+      Lade Datei...
+
+    </div>
+
+    <div
+      class="editor-wrapper"
+
+      *ngIf="
+        !loading &&
+        selectedFile
+      ">
+
+      <div class="file-title">
+
+        {{ selectedFile.name }}
+
+      </div>
+
+      <textarea
+
+        class="editor-textarea"
+
+        [(ngModel)]="
+          currentContent
+        "
+
+        (ngModelChange)="
+          onContentChanged($event)
+        ">
+
+      </textarea>
+
+    </div>
+
+    <div
+      class="empty-state"
+
+      *ngIf="
+        !selectedFile &&
+        !loading
+      ">
+
+      Datei auswählen oder erstellen
+
+    </div>
+
+  </main>
+
+  <div
+    class="dialog-overlay"
+    *ngIf="showLeaveDialog">
+
+    <div class="dialog">
+
+      <h2>
+
+        Ungespeicherte Änderungen
+
+      </h2>
+
+      <p>
+
+        Möchtest du vor dem
+        Verlassen speichern?
+
+      </p>
+
+      <div class="dialog-actions">
+
+        <button
+          class="save-dialog-button"
+          (click)="saveAndLeave()">
+
+          Speichern
+
+        </button>
+
+        <button
+          class="discard-dialog-button"
+          (click)="discardAndLeave()">
+
+          Verwerfen
+
+        </button>
+
+        <button
+          class="cancel-dialog-button"
+          (click)="cancelLeave()">
+
+          Abbrechen
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

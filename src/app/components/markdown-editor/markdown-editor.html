@@ -1,0 +1,26 @@
+<div class="markdown-layout">
+
+  <textarea
+
+    class="markdown-editor"
+
+    [value]="internalContent"
+
+    (input)="
+      onInput($event)
+    ">
+
+  </textarea>
+
+  <div
+    class="markdown-preview"
+
+    [innerHTML]="
+      renderMarkdown(
+        internalContent
+      )
+    ">
+
+  </div>
+
+</div>
